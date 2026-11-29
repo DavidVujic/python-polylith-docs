@@ -94,3 +94,28 @@ This command will display the Workspace information, but will filter out the bri
 purchase = ["project-a", "project-c"]
 order = ["the-order-project", "project-x"]
 ```
+
+### Team ownership
+A common question about Monorepos and Polylith in specific is:
+> "What about Team ownership?"
+
+Team Ownership within Software Development in general shouldn't be about the _lines of code_. Ownership should be about the thing being deployed (the service, the app or command line tool).
+Even with a multi-repo microservices setup, there are usually shared libraries without any dedicated owner.
+
+In Polylith, __all code is shared__. It doesn't make much sense if one team owns a set of bricks and another team owns a different part of the code in a Monorepo.
+But, it makes sense to have ownership of _projects_. It is possible to configure ownership of a project (the name or the alias) or an entire group.
+
+``` toml
+[tool.polylith.projects.teams]
+the-core-team = ["project-a"]
+the-api-team = ["project-x"]
+
+# or an entire group
+the-api-team = ["purchase"]
+```
+
+The output can be used to send automated notifications to the teams in _Slack_, _Teams_ or any of your favorite communication tool. It can be used to automate the requested reviewers for a Pull Request. For _GitHub_, you can add an action that sets the reviewers based on the teams.
+
+``` shell
+poly diff --teams --short
+```
