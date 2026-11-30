@@ -51,6 +51,12 @@ Run the `sync` command to update the virtual environment:
 uv sync
 ```
 
+Finally, remove the `src` boilerplate code that was added by uv in the first step:
+
+``` shell
+rm -r src
+```
+
 ##### What about the uv Build Backend?
 You can use the `uv` build backend with Polylith, even if the `hatch` backend is the recommended one.
 
