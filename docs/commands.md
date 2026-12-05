@@ -312,7 +312,7 @@ poly diff
 The tag patterns are defined in the Workspace [configuration](configuration.md).
 This option also support using a specific commit hash.
 
-`--deps` Useful for displaying the bricks that are used by the changed bricks. Use it with the `--bricks` option.
+`--deps` Useful for displaying the bricks that are used by the changed bricks.
 
 `--teams` Output the Teams affected by the changes (see [configuration](configuration.md) for how to set up Team Ownership).
 
